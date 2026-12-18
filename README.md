@@ -8,9 +8,7 @@
 <h1 align="center">EXACT: Estimation–Support Asymmetry<br>in Test-Time Adaptation</h1>
 
 <p align="center">
-  Chiyu&nbsp;Chen<sup>1</sup>, Zhengjue&nbsp;Wang<sup>1</sup>, Jianqiao&nbsp;Sun<sup>1</sup>, Xinmiao&nbsp;Wang<sup>1</sup>, Hao&nbsp;Zhang<sup>1*</sup>, Jiawei&nbsp;Ma<sup>2</sup>, Bo&nbsp;Chen<sup>1</sup><br>
-  <sup>1</sup> Xidian University &nbsp;·&nbsp; <sup>2</sup> City University of Hong&nbsp;Kong &nbsp;·&nbsp; <sup>*</sup> Corresponding author<br>
-  <strong>Published as a conference paper at ICLR 2027</strong>
+  Chiyu&nbsp;Chen, Zhengjue&nbsp;Wang, Jianqiao&nbsp;Sun, Xinmiao&nbsp;Wang, Hao&nbsp;Zhang, Jiawei&nbsp;Ma, Bo&nbsp;Chen
 </p>
 
 <p align="center">
