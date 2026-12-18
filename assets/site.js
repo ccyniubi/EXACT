@@ -161,3 +161,17 @@ const navResize = new ResizeObserver(() => {
 navResize.observe(masthead);
 navResize.observe(document.querySelector("main"));
 updateChapter();
+
+// Share one page-view counter with both README badges. Local previews and
+// in-page navigation should not generate requests.
+if (location.origin === "https://ccyniubi.github.io" && location.pathname.startsWith("/EXACT/")) {
+  window.addEventListener("pageshow", () => {
+    fetch("https://hits.sh/github.com/ccyniubi/EXACT.svg?label=Visitors&labelColor=52606a&color=176463", {
+      mode: "no-cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      cache: "no-store",
+      keepalive: true
+    }).catch(() => { /* Counting is optional when offline or blocked. */ });
+  }, { once: true });
+}

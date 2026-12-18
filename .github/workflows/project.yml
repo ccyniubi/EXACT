@@ -1,4 +1,4 @@
-name: Sync project links and build count
+name: Sync project links
 
 on:
   page_build:
@@ -9,7 +9,6 @@ on:
 
 permissions:
   contents: write
-  actions: read
   pages: read
 
 concurrency:
@@ -33,15 +32,13 @@ jobs:
           sparse-checkout: |
             /README.md
             /README.zh-CN.md
-            /assets/identity/visitors.svg
 
-      - name: Read the Pages URL and count successful builds
+      - name: Read the Pages URL
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
         run: |
           import html
-          import json
           import os
           import re
           import subprocess
@@ -49,60 +46,28 @@ jobs:
           from urllib.parse import urlsplit
 
           repo = os.environ["GITHUB_REPOSITORY"]
-          api = f"repos/{repo}"
-
-          def query(path, *args):
-              return subprocess.check_output(["gh", "api", f"{api}/{path}", *args], text=True).strip()
-
-          site = json.loads(query("pages"))
-          base = site["html_url"].rstrip("/") + "/"
+          base = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/pages", "--jq", ".html_url"], text=True
+          ).strip().rstrip("/") + "/"
           if urlsplit(base).scheme not in ("http", "https") or not urlsplit(base).hostname:
               raise ValueError("GitHub Pages did not return a valid site URL")
 
-          # Recalculate from GitHub. Replaying an event must not add another build.
-          ids = query("pages/builds?per_page=100", "--paginate", "--jq",
-                      '.[] | select(.status == "built") | .url')
-          count = len(set(ids.splitlines()))
-
-          # Some branch deployments report only the built-in Actions workflow.
-          if not count:
-              event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-              workflow = event.get("workflow_run", {}).get("workflow_id")
-              if not workflow:
-                  workflow = query("actions/workflows?per_page=100", "--paginate", "--jq",
-                                   '.workflows[] | select(.name == "pages build and deployment") | .id')
-              if str(workflow).isdigit():
-                  runs = query(f"actions/workflows/{workflow}/runs?status=success&per_page=1")
-                  count = int(json.loads(runs)["total_count"])
-
-          if not count:
-              raise SystemExit("No completed Pages builds found. Run this workflow again after publishing.")
-
-          links = {"assets/identity/project-page.svg": base,
-                   "assets/film/play-1080p.jpg": base + "#film"}
+          # Only the Project Page button follows the Pages URL.
+          anchor = r'<a href="[^"]*"(?=><img [^>]*src="assets/identity/project-page\.svg")'
           for name in ("README.md", "README.zh-CN.md"):
               path = Path(name)
               text = path.read_text(encoding="utf-8")
-              for image, url in links.items():
-                  anchor = r'<a href="[^"]*"(?=><img [^>]*src="' + re.escape(image) + r'")'
-                  text, hits = re.subn(anchor, lambda m: '<a href="' + html.escape(url, quote=True) + '"', text)
-                  if hits != 1:
-                      raise ValueError(f"Expected one {image} link in {name}")
-              path.write_text(text, encoding="utf-8")
+              updated, matches = re.subn(anchor, lambda m: '<a href="' + html.escape(base, quote=True) + '"', text)
+              if matches != 1:
+                  raise ValueError(f"Expected one Project Page link in {name}")
+              if updated != text:
+                  path.write_text(updated, encoding="utf-8")
 
-          badge = Path("assets/identity/visitors.svg")
-          label = str(count)
-          svg, hits = re.subn(r'(<text id="total"[^>]*>)[^<]+', lambda m: m[1] + label, badge.read_text())
-          if hits != 1:
-              raise ValueError("Missing badge counter")
-          badge.write_text(svg)
-          print(f"Pages site {base} · successful builds: {count}")
-
-      - name: Update only the README links and the build badge
+      - name: Commit only if the Pages URL changed
         run: |
-          git add -- README.md README.zh-CN.md assets/identity/visitors.svg
+          git add -- README.md README.zh-CN.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync Pages links and build count"
+          git commit -m "Sync Pages links"
           git push origin HEAD

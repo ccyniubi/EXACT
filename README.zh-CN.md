@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="https://ccyniubi.github.io/EXACT/"><img align="center" src="assets/identity/project-page.svg" height="32" alt="Project Page"></a> &nbsp;
-  <img align="center" src="assets/identity/visitors.svg" height="32" alt="Visitors · GitHub Pages builds" title="统计成功的 GitHub Pages 构建次数"> &nbsp;
+  <img align="center" src="https://hits.sh/github.com/ccyniubi/EXACT.svg?label=Visitors&amp;labelColor=52606a&amp;color=176463" height="32" alt="累计浏览量" title="中英文 README 与项目官网的累计浏览量，包含重复访问"> &nbsp;
   <a href="README.md">English</a>
 </p>
 
@@ -23,4 +23,4 @@ EXACT 先用全局统计量校正模型输出的 logits。随着图像陆续到�
 
 ## 视频概览
 
-<a href="https://ccyniubi.github.io/EXACT/#film"><img src="assets/film/play-1080p.jpg" width="100%" alt="播放 EXACT 高清视频"></a>
+https://github.com/user-attachments/assets/f171b476-7708-41e5-9aa5-a2ceb10c4792
