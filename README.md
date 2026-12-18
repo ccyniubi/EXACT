@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="index.html"><img align="center" src="assets/identity/project-page.svg" height="32" alt="Project Page"></a> &nbsp;
+  <a href="https://ccyniubi.github.io/EXACT/"><img align="center" src="assets/identity/project-page.svg" height="32" alt="Project Page"></a> &nbsp;
   <img align="center" src="assets/identity/visitors.svg" height="32" alt="Visitors · GitHub Pages builds" title="Counts successful GitHub Pages builds"> &nbsp;
   <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -23,4 +23,4 @@ EXACT starts with global logit statistics. As more images arrive, it uses a clas
 
 ## Video Overview
 
-<a href="index.html#film"><img src="assets/film/play-1080p.jpg" width="100%" alt="Play the EXACT video in 1080p"></a>
+<a href="https://ccyniubi.github.io/EXACT/#film"><img src="assets/film/play-1080p.jpg" width="100%" alt="Play the EXACT video in 1080p"></a>
