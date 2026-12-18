@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="EXACT studies when unlabeled target data can support global statistics and class prototypes in frozen-model test-time adaptation.">
+  <title>EXACT: Estimation–Support Asymmetry in Test-Time Adaptation</title>
+  <meta name="citation_title" content="EXACT: Estimation–Support Asymmetry in Test-Time Adaptation">
+  <meta name="citation_author" content="Chiyu Chen">
+  <meta name="citation_author" content="Zhengjue Wang">
+  <meta name="citation_author" content="Jianqiao Sun">
+  <meta name="citation_author" content="Xinmiao Wang">
+  <meta name="citation_author" content="Hao Zhang">
+  <meta name="citation_author" content="Jiawei Ma">
+  <meta name="citation_author" content="Bo Chen">
+  <meta name="citation_conference_title" content="ICLR 2027">
+  <meta name="citation_publication_date" content="2027">
+  <link rel="icon" href="assets/identity/EXACT-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/inter.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/title-opening.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/method-demo.js"></script>
+  <script defer src="assets/imbalance.js"></script>
+</head>
+<body id="top">
+  <dialog id="title-opening" aria-label="Estimation–Support Asymmetry in Test-Time Adaptation">
+    <svg class="delivery-paths" aria-hidden="true" focusable="false">
+      <path class="support-path"/><path class="adaptation-path"/>
+    </svg>
+    <p class="assembly-title" aria-hidden="true">
+      <span class="title-pair">Estimation–<span class="word-slot"><span class="word-cargo">Support<span class="word-tug"></span></span></span></span><br class="narrow-break">
+      Asymmetry<br class="wide-break"> in<br class="narrow-break">
+      <span class="title-pair">Test-Time <span class="word-slot"><span class="word-cargo">Adaptation<span class="word-tug"></span></span></span></span>
+    </p>
+    <button class="skip-opening" type="button" autofocus>Skip intro <span aria-hidden="true">→</span></button>
+  </dialog>
+  <div id="page-field" class="ambient-field" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="#top" aria-label="EXACT home"><img draggable="false" src="assets/identity/EXACT-icon.svg" alt="" width="34" height="34">EXACT</a>
+      <div class="navlinks"><a href="#film">Film</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#analysis">Analysis</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="cover" aria-labelledby="hero-title">
+      <div class="hero wrap">
+        <div class="intro">
+          <h1 id="hero-title">EXACT</h1>
+          <p class="subtitle">Estimation–Support Asymmetry<br><em>in Test-Time Adaptation</em></p>
+          <p class="hero-copy">How many unlabeled observations does a model need before it can trust a class prototype?</p>
+          <div class="actions"><a class="btn primary" href="#film"><span class="play-icon" aria-hidden="true"></span>Watch the film <span class="duration">03:47</span></a></div>
+        </div>
+        <div class="art">
+          <img draggable="false" id="hero-field" class="field" src="assets/identity/field.webp" alt="" width="1152" height="1152">
+          <div class="art-frame">
+            <video draggable="false" id="hero-mark" class="hero-mark" width="1080" height="1080" autoplay muted loop playsinline preload="none" poster="assets/identity/EXACT-icon.svg" data-file="assets/identity/EXACT-Chameleon.mp4" aria-label="The EXACT chameleon catches a flying sample and changes color."></video>
+          </div>
+          <button id="motion" class="motion" type="button" aria-controls="hero-mark hero-field page-field" hidden aria-pressed="false"><span aria-hidden="true"></span><b>Play animation</b></button>
+        </div>
+      </div>
+      <dl class="wrap metrics">
+        <div><dt>Benchmarks</dt><dd>7</dd></div>
+        <div><dt>Backbones × protocols</dt><dd>2 × 2</dd></div>
+        <div><dt>Additional backbones</dt><dd>35</dd></div>
+      </dl>
+    </section>
+    <section id="film" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>When prototypes pull ahead.</h2>
+          <p>The model gives every image a score for “tiger.” What changes when the first tiger appears?</p>
+        </div>
+        <div class="cinema">
+          <div class="screen">
+            <video draggable="false" id="film-player" controls controlslist="nodownload" playsinline preload="none" poster="assets/film/poster.jpg" width="1920" height="1080" aria-label="EXACT research film with English on-screen captions">
+              <source src="assets/film/exact-1080p.mp4" type="video/mp4">
+            </video>
+          </div>
+          <aside class="chapters" aria-labelledby="chapter-heading">
+            <div class="chapter-title"><h3 id="chapter-heading">Chapters</h3><span>11</span></div>
+            <ol id="chapter-list">
+              <li><button type="button" aria-controls="film-player" data-start="0" disabled><time>00:00</time>A small sample</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="11.333" disabled><time>00:11</time>Distribution shift</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="31.633" disabled><time>00:31</time>Estimation–support asymmetry</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="53.433" disabled><time>00:53</time>When prototypes pull ahead</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="78.9" disabled><time>01:18</time>The coverage threshold</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="111" disabled><time>01:51</time>Global statistics</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="130.4" disabled><time>02:10</time>Class prototypes</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="161.1" disabled><time>02:41</time>Online inference</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="180" disabled><time>03:00</time>Seven benchmarks</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="191.767" disabled><time>03:11</time>Main results</button></li>
+              <li><button type="button" aria-controls="film-player" data-start="212.133" disabled><time>03:32</time>What the data can support</button></li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section id="motivation" class="section method">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>One hundred images.<br>A thousand possible classes.</h2>
+          <p>Even if every image belongs to a different class, at least 900 classes are still missing. Yet a soft assignment can give every class a prototype. What does a prototype represent if its class has never appeared?</p>
+        </div>
+        <div class="mot-panels">
+          <figure><div class="plot-frame"><img draggable="false" src="assets/figures/motivation-support.webp" width="825" height="947" loading="lazy" alt="All samples feed a global statistic. Each class has a smaller pool of supporting samples."></div><figcaption><h3>Who contributes?</h3><p>Every image contributes a score to every logit channel. A reliable class direction needs examples of that class. Under balanced sampling, a class gets roughly <i>N/C</i> of the <i>N</i> observations.</p></figcaption></figure>
+          <figure><div class="plot-frame"><img draggable="false" src="assets/figures/motivation-crossover.webp" width="1070" height="947" loading="lazy" alt="The global branch leads early. The class-specific branch gains accuracy as target observations accumulate."></div><figcaption><h3>Which estimate helps?</h3><p>On ImageNet-Sketch with ViT-Base, global statistics help early. As more classes acquire examples, a prototype can capture how that class looks in the target domain.</p></figcaption></figure>
+          <figure><div class="plot-frame"><img draggable="false" src="assets/figures/motivation-policy.webp" width="971" height="947" loading="lazy" alt="EXACT switches from global statistics to class-specific estimates at a coverage-based threshold."></div><figcaption><h3>When should inference change?</h3><p>EXACT makes the choice again at each batch. Its inputs to this decision are the size of the label space and the number of observations so far. Both are available at inference time.</p></figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section id="method" class="section method" aria-labelledby="method-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="method-heading">One stream, <em>two paths.</em></h2>
+          <p>See how a frozen classifier adapts as nine unlabeled images arrive.</p>
+        </div>
+        <div id="demo-lab" class="method-player" data-branch="global" hidden>
+          <div class="player-toolbar">
+            <div class="scene-picker" role="group" aria-label="Walkthrough chapters">
+              <button type="button" data-chapter="0"><span>01</span>Arrival</button>
+              <button type="button" data-chapter="1"><span>02</span><span class="extra">Coverage </span>Switch</button>
+              <button type="button" data-chapter="2"><span>03</span><span class="extra">Class </span>Prototypes</button>
+            </div>
+            <div class="demo-controls" role="group" aria-label="Walkthrough playback">
+              <button id="demo-play" type="button"><span>Play</span></button>
+              <button id="demo-prev" type="button" aria-label="Previous step"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m12.5 5-5 5 5 5"/></svg></button>
+              <button id="demo-next" type="button" aria-label="Next step"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 5 5 5-5 5"/></svg></button>
+              <input type="range" id="demo-seek" min="1" max="21" value="1" step="1" aria-label="Walkthrough step">
+              <span id="demo-position"></span>
+              <button id="map-zoom" type="button" aria-pressed="false" aria-controls="method-map">
+                <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+                <span>Focus</span>
+              </button>
+            </div>
+          </div>
+          <div class="method-workspace">
+            <div id="method-map" class="method-map" role="group" aria-label="Interactive method diagram">
+              <div class="map-inner">
+                <div class="map-stream" role="group" aria-label="Jump to an observation"></div>
+                <svg class="collector" viewBox="0 0 450 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <div class="frozen">
+                  <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="8.5" width="12" height="9" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 017 0v2M10 12v2"/></svg>
+                  Frozen classifier
+                </div>
+                <div class="map-decision"><span id="map-gate"></span></div>
+                <svg class="routes" viewBox="0 0 480 50" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="route-global" d="M240 0 C240 35 113 12 113 50"/>
+                  <path class="route-prototype" d="M240 0 C240 35 367 12 367 50"/>
+                </svg>
+                <div class="map-branches">
+                  <button type="button" data-scene="global" class="branch-node">
+                    <svg class="terrain" viewBox="0 0 220 94" aria-hidden="true"></svg>
+                    <strong>Global statistics</strong><span>N &lt; 6</span>
+                  </button>
+                  <button type="button" data-scene="prototype" class="branch-node">
+                    <svg class="terrain" viewBox="0 0 220 94" aria-hidden="true"></svg>
+                    <strong>Class prototypes</strong><span>N ≥ 6</span>
+                  </button>
+                </div>
+                <svg class="routes exits" viewBox="0 0 480 42" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="route-global" d="M113 0 C113 32 240 11 240 42"/>
+                  <path class="route-prototype" d="M367 0 C367 32 240 11 240 42"/>
+                </svg>
+                <button id="map-output" type="button"><span>Adapted prediction</span>
+                  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="method-inspector">
+              <div class="stage-meta"><span id="demo-phase"></span><span id="demo-context"></span></div>
+              <h3 id="demo-title"></h3>
+              <p id="demo-description" aria-live="polite" aria-atomic="true"></p>
+              <div class="demo-visual">
+                <div id="demo-stream">
+                  <div class="lane-head"><span>Reference class</span><span>Count</span></div>
+                  <div id="stream-lanes" class="stream-lanes"></div>
+                  <div class="gate"><span id="stream-count"></span><span id="stream-gate"></span></div>
+                </div>
+                <div id="demo-prototype" hidden>
+                  <div class="plot-heading"><h4 class="node-title" id="prototype-stage">Class assignments</h4><label class="class-control">Class<select id="demo-class" aria-label="Inspect class"><option>A</option><option>B</option><option selected>C</option></select></label></div>
+                  <div class="feature-plane" id="feature-plane" role="group" aria-label="Nine unit feature vectors. Larger dots indicate stronger contributions to the selected class."><div class="feature-ring"></div><div id="prototype-ray" class="prototype-ray" hidden></div></div>
+                  <p class="branch-equation" id="prototype-weight"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <noscript>
+          <p>EXACT stores frozen features and logits. With limited data it normalizes scores across observations and classes. Once the coverage threshold is reached, it weights features by agreement between two soft assignments and combines prototype scores with frozen logits.</p>
+        </noscript>
+        <div class="instrument" aria-labelledby="coverage-rule">
+          <div class="rule">
+            <h3 id="coverage-rule">The coverage rule</h3>
+            <p class="formula">
+              <math aria-label="N coverage of C equals C times the C-th harmonic number">
+                <msub><mi>N</mi><mtext>cov</mtext></msub>
+                <mrow><mo stretchy="false" lspace="0em" rspace="0em">(</mo><mi>C</mi><mo stretchy="false" lspace="0em" rspace="0em">)</mo></mrow>
+                <mo>=</mo>
+                <mi>C</mi><mo lspace="0.16em" rspace="0">&#x2062;</mo><msub><mi>H</mi><mi>C</mi></msub>
+              </math>
+            </p>
+            <p>For <i>C</i> equally likely classes sampled independently, the expected time to see every class is <i>C</i> times the harmonic sum 1 + 1/2 + … + 1/<i>C</i>. EXACT switches at the first batch that reaches this reference.</p>
+            <p>Actual class coverage and the accuracy crossover can occur at different sample counts.</p>
+          </div>
+          <div id="explorer" class="explorer" hidden>
+            <div class="control-row"><label for="classes">Number of classes</label><select id="classes"><option value="3">3 classes</option><option value="10">10 classes</option><option value="100" selected>100 classes</option><option value="1000">1,000 classes</option></select></div>
+            <div class="control-row sample"><label for="samples">Observed samples</label><output id="sample-count" for="samples">320</output></div>
+            <div class="sample-slider">
+              <button id="sample-less" type="button" aria-label="Remove one sample">−</button>
+              <input id="samples" type="range" min="1" max="1038" value="320" step="1">
+              <button id="sample-more" type="button" aria-label="Add one sample">+</button>
+            </div>
+            <div class="scale"><span>1</span><button type="button" id="switch-count">Switch at 519</button><span id="sample-max">1,038</span></div>
+            <div class="branch" aria-live="polite" aria-atomic="true"><strong id="branch-name">Global logit statistics</strong><p id="branch-desc">Center and scale each logit channel across the observed samples.</p></div>
+          </div>
+          <noscript><p>For 100 classes, EXACT uses global statistics through 518 samples and starts estimating prototypes at sample 519.</p></noscript>
+        </div>
+      </div>
+    </section>
+    <section id="results" class="section results">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Across seven shifts.</h2>
+          <p>EXACT has the highest seven-benchmark mean among the methods in Table 1 for both backbones under both inference protocols.</p>
+        </div>
+        <p class="setup">The supervised ViT-B/16 starts from a classifier trained on clean images. CLIP ViT-B/16 uses text embeddings from seven fixed prompt templates. Each comparison uses the same frozen checkpoint, preprocessing and sample order within its setting. Scores are averaged over five random seeds. The seven benchmarks cover three severity-5 corruption datasets and four natural shifts.</p>
+        <div class="results-head"><h3>Top-1 accuracy <span>(%)</span></h3><div class="switches" id="protocols" role="group" aria-label="Inference protocol" hidden><button type="button" aria-pressed="true" data-protocol="online">Online</button><button type="button" aria-pressed="false" data-protocol="transductive">Transductive</button></div></div>
+        <div class="table-panel" id="online">
+<p><strong>Online inference.</strong> Batches contain 64 images. Each prediction uses the current and earlier batches. The mean below gives each of the seven benchmarks equal weight.</p>
+<div class="table-wrap"><table class="bench" aria-label="Online Top-1 accuracy in percent, from Table 1">
+<colgroup class="dataset-col"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+<thead>
+  <tr class="bench-summary">
+    <th scope="row">EXACT mean<span class="bench-context">Across 7 benchmarks</span></th>
+    <th scope="colgroup" colspan="2" abbr="ViT-Base">ViT-Base<span class="bench-score">67.24<small>%</small></span></th>
+    <th scope="colgroup" colspan="2" abbr="CLIP-Base">CLIP-Base<span class="bench-score">52.55<small>%</small></span></th>
+  </tr>
+  <tr><th scope="col">Benchmark</th><th scope="col">Frozen</th><th scope="col" class="exact">EXACT</th><th scope="col">Frozen</th><th scope="col" class="exact">EXACT</th></tr>
+</thead><tbody>
+<tr><th scope="row">CIFAR-10-C</th><td>84.37</td><td class="exact">86.98</td><td>63.30</td><td class="exact">69.58</td></tr>
+<tr><th scope="row">CIFAR-100-C</th><td>58.47</td><td class="exact">60.86</td><td>37.07</td><td class="exact">42.55</td></tr>
+<tr><th scope="row">ImageNet-C</th><td>55.03</td><td class="exact">61.03</td><td>26.35</td><td class="exact">29.39</td></tr>
+<tr><th scope="row">ImageNet-Sketch</th><td>44.89</td><td class="exact">54.12</td><td>48.38</td><td class="exact">52.81</td></tr>
+<tr><th scope="row">ImageNet-D109</th><td>59.09</td><td class="exact">64.58</td><td>72.61</td><td class="exact">74.10</td></tr>
+<tr><th scope="row">ImageNet-Drawing</th><td>58.30</td><td class="exact">65.58</td><td>38.39</td><td class="exact">41.68</td></tr>
+<tr><th scope="row">ImageNet-Cartoon</th><td>76.36</td><td class="exact">77.51</td><td>56.34</td><td class="exact">57.77</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">Mean</th><td>62.36</td><td class="exact">67.24</td><td>48.92</td><td class="exact">52.55</td></tr>
+</tfoot></table></div>
+</div>
+<div class="table-panel" id="transductive">
+<p><strong>Transductive inference.</strong> The entire unlabeled target set is available before prediction. EXACT computes its statistics from that set in one pass through the branch decision.</p>
+<div class="table-wrap"><table class="bench" aria-label="Transductive Top-1 accuracy in percent, from Table 1">
+<colgroup class="dataset-col"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+<thead>
+  <tr class="bench-summary">
+    <th scope="row">EXACT mean<span class="bench-context">Across 7 benchmarks</span></th>
+    <th scope="colgroup" colspan="2" abbr="ViT-Base">ViT-Base<span class="bench-score">68.15<small>%</small></span></th>
+    <th scope="colgroup" colspan="2" abbr="CLIP-Base">CLIP-Base<span class="bench-score">53.65<small>%</small></span></th>
+  </tr>
+  <tr><th scope="col">Benchmark</th><th scope="col">Frozen</th><th scope="col" class="exact">EXACT</th><th scope="col">Frozen</th><th scope="col" class="exact">EXACT</th></tr>
+</thead><tbody>
+<tr><th scope="row">CIFAR-10-C</th><td>84.37</td><td class="exact">87.13</td><td>63.30</td><td class="exact">69.89</td></tr>
+<tr><th scope="row">CIFAR-100-C</th><td>58.47</td><td class="exact">61.18</td><td>37.07</td><td class="exact">43.53</td></tr>
+<tr><th scope="row">ImageNet-C</th><td>55.03</td><td class="exact">61.93</td><td>26.35</td><td class="exact">30.11</td></tr>
+<tr><th scope="row">ImageNet-Sketch</th><td>44.89</td><td class="exact">55.87</td><td>48.38</td><td class="exact">54.99</td></tr>
+<tr><th scope="row">ImageNet-D109</th><td>59.09</td><td class="exact">65.36</td><td>72.61</td><td class="exact">74.62</td></tr>
+<tr><th scope="row">ImageNet-Drawing</th><td>58.30</td><td class="exact">66.89</td><td>38.39</td><td class="exact">42.96</td></tr>
+<tr><th scope="row">ImageNet-Cartoon</th><td>76.36</td><td class="exact">78.69</td><td>56.34</td><td class="exact">59.43</td></tr>
+</tbody><tfoot>
+<tr><th scope="row">Mean</th><td>62.36</td><td class="exact">68.15</td><td>48.92</td><td class="exact">53.65</td></tr>
+</tfoot></table></div>
+</div>
+      </div>
+    </section>
+    <section id="analysis" class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>What changes the outcome?</h2><p>We vary when EXACT switches branches, how many images arrive per batch, which classifier is frozen and how often each class appears.</p></div>
+        <div class="evidence-panels">
+          <figure><div class="plot-frame"><img draggable="false" src="assets/figures/sensitivity-threshold.webp" width="855" height="690" loading="lazy" alt="Accuracy curves under seven multipliers of the coverage threshold."></div><figcaption><h3>Moving the threshold</h3></figcaption></figure>
+          <figure><div class="plot-frame"><img draggable="false" src="assets/figures/sensitivity-batch.webp" width="813" height="690" loading="lazy" alt="CIFAR-100-C Top-1 accuracy varies little across batch sizes from 4 to 512."></div><figcaption><h3>Changing batch size</h3></figcaption></figure>
+          <figure><div class="plot-frame"><img draggable="false" src="assets/figures/sensitivity-backbones.webp" width="1145" height="690" loading="lazy" alt="Top-1 gains over frozen classifiers across 35 additional backbones and two protocols."></div><figcaption><h3>Changing the backbone</h3></figcaption></figure>
+        </div>
+        <section class="imbalance-study" id="class-imbalance" aria-labelledby="imbalance-title">
+          <h3 id="imbalance-title">Class imbalance</h3>
+          <p>Figure 7 compares eight methods on CIFAR-100-C with CLIP-Base. <span id="imbalance-hint" hidden>Click a method in the key to highlight it, or click it again to show all eight. </span>Read down one column to compare 1:1 through 5:1 at the same target support. Red shows a Top-1 accuracy gain over the frozen classifier and blue shows a loss.</p>
+          <figure class="imbalance-methods">
+            <label class="imbalance-picker" hidden>Highlight method
+              <select id="imbalance-method">
+                <option value="" selected>All methods</option>
+                <option>ADAPT</option><option>D2O</option><option>StatA</option><option>SCA</option>
+                <option>BCA</option><option>DOTA</option><option>ECALP</option><option>EXACT</option>
+              </select>
+            </label>
+            <div class="imbalance-scroll" tabindex="0" role="region" aria-label="Figure 7. Method comparison across class imbalance and target support">
+              <div class="imbalance-sheet">
+                <div class="imbalance-art">
+                  <img draggable="false" src="assets/figures/class-imbalance-methods.png" width="3614" height="1319" loading="lazy" alt="Five rows of eight-sector circles show imbalance increasing from 1:1 to 5:1. Ten columns show target support increasing from r = 0.1 to 6. The key on the right identifies each method by sector.">
+                  <svg class="imbalance-overlay" viewBox="0 0 3614 1319" aria-hidden="true" focusable="false">
+                    <defs>
+                      <g id="imbalance-sector">
+                        <path d="M0 0 L0 -93 A93 93 0 1 0 65.76 -65.76 Z" fill="white" fill-opacity=".85"/>
+                        <path d="M0 0 L0 -90 A90 90 0 0 1 63.64 -63.64 Z" fill="none" stroke="#223e4b" stroke-width="4.5" stroke-linejoin="round"/>
+                      </g>
+                    </defs>
+                    <g id="imbalance-discs" display="none"></g>
+                    <g id="imbalance-clock" transform="translate(2907 285)"></g>
+                  </svg>
+                  <div id="imbalance-key" role="group" aria-label="Highlight a method in Figure 7" hidden></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="foot" id="paper">
+    <div class="paper-band">
+      <div class="wrap paper-layout">
+        <div class="paper-pages" aria-hidden="true">
+          <img draggable="false" src="assets/figures/paper-02.png" class="paper-two" width="603" height="780" alt="" loading="lazy" decoding="async">
+          <img draggable="false" src="assets/figures/paper-01.png" class="paper-one" width="603" height="780" alt="" loading="lazy" decoding="async">
+        </div>
+        <div class="paper-copy">
+          <p class="paper-info">Research paper</p>
+          <h2>Estimation–Support Asymmetry<br><em>in Test-Time Adaptation</em></h2>
+          <p class="paper-authors">Chiyu&nbsp;Chen, Zhengjue&nbsp;Wang, Jianqiao&nbsp;Sun, Xinmiao&nbsp;Wang, Hao&nbsp;Zhang, Jiawei&nbsp;Ma, Bo&nbsp;Chen</p>
+          <div class="paper-actions">
+            <a class="btn primary" href="#film"><span class="play-icon" aria-hidden="true"></span>Watch the film <span class="duration">03:47</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap foot-meta">
+      <div class="foot-status">
+        <a class="foot-brand" href="#top" aria-label="EXACT home"><img draggable="false" src="assets/identity/EXACT-icon.svg" width="34" height="34" alt="">EXACT</a>
+        <p>Published as a conference paper at <span>ICLR 2027</span></p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a class="foot-top" href="#top">Back to top
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3M4 9l6-6 6 6"/></svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

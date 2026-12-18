@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240" role="img" aria-label="EXACT · Chameleon">
+  <defs>
+    <linearGradient id="exactCamoocean" x1="36%" y1="0%" x2="64%" y2="100%"><stop offset="0" stop-color="#1ACAD9"/><stop offset="0.5" stop-color="#0479D6"/><stop offset="1" stop-color="#153C98"/></linearGradient>
+    <linearGradient id="exactCamoazure" x1="36%" y1="0%" x2="64%" y2="100%"><stop offset="0" stop-color="#28D8F3"/><stop offset="0.5" stop-color="#168DF1"/><stop offset="1" stop-color="#2653D8"/></linearGradient>
+    <linearGradient id="exactCamomint" x1="36%" y1="0%" x2="64%" y2="100%"><stop offset="0" stop-color="#22E0BE"/><stop offset="1" stop-color="#00AE93"/></linearGradient>
+    <linearGradient id="exactCamocitrus" x1="36%" y1="0%" x2="64%" y2="100%"><stop offset="0" stop-color="#FFC02A"/><stop offset="1" stop-color="#FF6F27"/></linearGradient>
+  </defs>
+  <g transform="translate(-1 5)"><path d="M143 57 C101 38 59 52 34 94 C16 123 6 158 24 184 C40 207 77 212 100 194 C121 178 119 149 103 136 C85 121 56 129 53 151 C50 168 66 183 81 176 C96 169 91 152 80 151 C75 151 72 152 69 155 C73 144 89 143 97 154 C106 167 94 185 77 187 C52 191 32 169 42 143 C50 121 72 113 94 121 C115 129 132 153 168 153 C190 153 203 146 211 135 C185 143 165 137 154 123 C152 120 155 117 158 120 C173 134 201 135 221 124 C230 119 230 111 223 100 L187 40 C176 20 161 23 143 57Z" fill="url(#exactCamoocean)"/>
+  <path d="M36 90.756 C43.688 78.716 52.836 69.159 63 62.216 C64 81 70 96 82 109 Q58 109 43 126 Q31 114 36 90.756Z" fill="url(#exactCamoazure)"/>
+  <path d="M70 57.932 C79.087 52.991 88.848 49.993 99 49.021 C93 69 102 95 117 119 Q101 111 90 110 Q71 89 70 57.932Z" fill="url(#exactCamomint)"/>
+  <path d="M107 48.675 C116.794 48.758 126.873 50.68 137 54.509 Q120 92 144 135 Q134 131 127 126 Q99 84 107 48.675Z" fill="url(#exactCamocitrus)"/>
+  <circle cx="175" cy="78" r="24.5" fill="#FFFFFF"/>
+  <circle cx="180" cy="79" r="15.5" fill="#082552"/>
+  <circle cx="185.5" cy="73" r="5.3" fill="#FFFFFF"/>
+  <circle cx="20" cy="92" r="5.1" fill="#04B9EB"/>
+  <circle cx="34" cy="71" r="6.5" fill="#1572E6"/>
+  <circle cx="54" cy="53" r="7.3" fill="#04BFB3"/>
+  </g>
+</svg>
