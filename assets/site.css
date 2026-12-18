@@ -163,6 +163,12 @@ h1 { font-size: clamp(6.7rem, 12.3vw, 11.4rem); line-height: .99; letter-spacing
 .btn { display: inline-flex; align-items: center; gap: .6rem; padding: .64rem 1.05rem; border: 1px solid transparent; border-radius: .32rem; font-weight: 600; font-size: .93rem; text-decoration: none; }
 .primary { background: #244957; color: white; }
 .primary:hover { background: #163b48; }
+.repo-link { background: var(--sheet); color: #244957; border-color: #9cafb5; }
+.repo-link:hover, .repo-link:focus-visible { background: #eff5f6; border-color: #244957; }
+@media (max-width: 380px), (min-width: 651px) and (max-width: 740px) {
+  .repo-arrow { display: none; }
+  .actions .btn { padding-inline: .55rem; }
+}
 .play-icon { display: inline-block; width: 0; height: 0; border-style: solid; border-width: .31rem 0 .31rem .52rem; border-color: transparent transparent transparent currentColor; }
 .duration { border-left: 1px solid #b38469; padding-left: .62rem; font: .76rem var(--mono); }
 .art { position: relative; width: 100%; min-width: 0; display: grid; place-items: center; aspect-ratio: 1.12; }
