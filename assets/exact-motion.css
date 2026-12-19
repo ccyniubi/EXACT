@@ -1,0 +1,88 @@
+/* Use the existing sticky header, leaving the viewport scrollable during a transition. */
+html.chapter-jump { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .navlinks.has-line { position: relative; }
+  .navlinks.has-line a::after { display: none; }
+  .chapter-line {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+}
+
+/* The overlay lives below the original navigation and never takes focus. */
+.exact-interlude {
+  position: fixed;
+  inset: var(--nav-height, 67px) 0 0;
+  z-index: 7;
+  pointer-events: auto;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  overflow: hidden;
+  color: #0b2441;
+}
+.exact-interlude::before, .exact-interlude::after {
+  content: "";
+  position: absolute;
+  width: max(65%,570px);
+  aspect-ratio: 1;
+  opacity: .53;
+  z-index: -1;
+  background: url(identity/field.webp) center/contain no-repeat;
+}
+.exact-interlude::before { left: 0; top: 7%; transform: translate(-57%,-45%) rotate(-30deg); }
+.exact-interlude::after { right: 0; bottom: 0; transform: translate(51%,40%) rotate(143deg); }
+.exact-scene { width: min(98%, 1240px, 164vh); display: grid; justify-items: center; padding-bottom: 3vh; pointer-events: none; }
+.exact-scene canvas { display: block; width: 100%; aspect-ratio: 1000/336; }
+.exact-caption { text-align: center; color: #111d30; font: 520 clamp(36px,4.7vw,75px)/1.1 var(--heading); letter-spacing: -.048em; }
+.exact-caption small {
+  margin-bottom: .9rem;
+  color: var(--sample-ink);
+  font: 550 clamp(11px,1vw,14px)/1.3 var(--mono);
+  letter-spacing: .075em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+}
+.exact-caption small::before, .exact-caption small::after {
+  content: "";
+  height: 1px;
+  width: 38px;
+  background: currentColor;
+  opacity: .4;
+}
+.exact-story .section-head { position: relative; }
+.exact-ribbon {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  width: 100%;
+  height: clamp(49px, 5vw, 80px);
+  left: 0;
+  pointer-events: none;
+}
+.exact-story .navlinks a[aria-current] { color: var(--chapter-ink, #235679); }
+.exact-story .chapter-line {
+  background: var(--chapter-ink, #235679);
+  transition: transform .53s cubic-bezier(.26,.85,.25,1), width .4s, opacity .17s, background-color .35s;
+}
+@media(max-width:650px) {
+  .exact-scene canvas { aspect-ratio: 670/336; }
+  .exact-scene { padding-bottom: 6vh; }
+  .exact-caption small { margin-bottom: .55rem; }
+  .exact-ribbon { height: 45px; }
+}
+@media(max-height:480px) {
+  .exact-scene { width: min(94%,130vh); padding: 0; }
+  .exact-caption { font-size: 28px; }
+  .exact-caption small { margin-bottom: .4rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .exact-interlude, .exact-ribbon, .chapter-line { display: none; }
+  .exact-story .chapter-line { transition: none; }
+}
